@@ -27,6 +27,7 @@
                         accentRenga: '#ff6b4a',
                         accentPython: '#ffd43b',
                         accentIfc: '#00f5d4',
+                        accentMcp: '#c92f40',
                     },
                     fontFamily: {
                         sans: ['Outfit', 'Inter', 'sans-serif'],
@@ -71,6 +72,7 @@
             <nav class="hidden xl:flex space-x-1 bg-zinc-100 dark:bg-zinc-900/60 p-1 rounded-full border border-zinc-200 dark:border-zinc-800/50">
                 <a href="index.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Главная</a>
                 <a href="revit.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">pyRevit Revit</a>
+                <a href="mcp.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">MCP Renga</a>
                 <a href="smp.html" class="px-4 py-2 text-sm font-medium rounded-full tab-active">SMP Renga</a>
                 <a href="renga.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Scripts for SMP</a>
                 <a href="python.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Python/GO/VBA</a>
@@ -97,6 +99,7 @@
         <div id="mobile-menu" class="hidden xl:hidden bg-zinc-50 dark:bg-darkBg border-b border-zinc-200 dark:border-zinc-800/80 px-4 py-4 space-y-2">
             <a href="index.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Главная</a>
             <a href="revit.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">pyRevit Revit</a>
+            <a href="mcp.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">MCP Renga</a>
             <a href="smp.html" class="block w-full px-4 py-2 rounded-lg text-zinc-900 dark:text-white bg-zinc-200 dark:bg-zinc-800">SMP Renga</a>
             <a href="renga.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Scripts for SMP</a>
             <a href="python.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Python/GO/VBA</a>
@@ -112,19 +115,19 @@
         <section class="mb-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
                 <div class="lg:col-span-7">
-                    <span class="text-xs font-mono tracking-widest text-accentRenga uppercase block mb-3">// SCRIPT MANAGER PLUGIN FOR RENGA</span>
+                    <span class="text-xs font-mono tracking-widest text-accentRenga uppercase block mb-3">// SCRIPT MANAGER PLUGIN FOR RENGA®</span>
                     <h1 class="text-4xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white mb-6">
-                        ScriptManagerPlugin<br>(SMP Renga)
+                        ScriptManagerPlugin<br>(SMP for Renga®)
                     </h1>
                     <p class="text-zinc-600 dark:text-zinc-400 text-lg mb-8 max-w-2xl">
-                        Инструментальный менеджер скриптов для BIM-системы Renga 9.1 и выше. Позволяет создавать кнопки, контекстные меню и выпадающие списки без перекомпиляции плагина — скрипты C# компилируются "на лету" при каждом запуске.
+                        Инструментальный менеджер скриптов для BIM-системы Renga® 9.1 и выше. Позволяет создавать кнопки, контекстные меню и выпадающие списки без перекомпиляции плагина — скрипты C# компилируются "на лету" при каждом запуске.
                     </p>
                     <div class="flex flex-wrap gap-4">
                         <a href="https://github.com/RG2BIM/ScriptManagerPlugin" target="_blank" class="px-6 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold flex items-center gap-2 transition-all shadow-lg shadow-green-500/20">
                             <i data-lucide="download" class="w-5 h-5"></i> Скачать
                         </a>
                         <a href="renga.html" class="px-6 py-3 rounded-lg bg-accentRenga hover:bg-opacity-90 text-black font-semibold flex items-center gap-2 group transition-all">
-                            Скрипты для SMP Renga <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
+                            Скрипты для SMP for Renga® <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
                         </a>
                     </div>
                 </div>
@@ -132,7 +135,7 @@
                     <div class="w-full aspect-[16/9] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 relative group neon-glow-renga">
                         <img src="images/smp_banner.png" alt="Script Manager Plugin" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
                         <div class="absolute bottom-4 left-4 right-4 bg-white dark:bg-zinc-950/80 backdrop-blur-md border border-accentRenga/20 p-3 rounded-lg">
-                            <span class="text-xs font-mono text-accentRenga block">// SCRIPT MANAGER PLUGIN FOR RENGA</span>
+                            <span class="text-xs font-mono text-accentRenga block">// SCRIPT MANAGER PLUGIN FOR RENGA®</span>
                         </div>
                     </div>
                 </div>
@@ -140,7 +143,7 @@
         </section>
 
         <!-- Описание плагина -->
-        <section class="mb-16 space-y-12">
+        <section class="space-y-12">
             <!-- Основные плюсы плагина -->
             <div>
                 <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2"><i data-lucide="check-circle" class="w-5 h-5 text-accentRenga"></i> Основные плюсы плагина</h2>
@@ -355,6 +358,7 @@ namespace MyScripts {
             <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-zinc-500 dark:text-zinc-400 text-xs font-mono">
                 <a href="index.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Главная</a>
                 <a href="revit.html" class="hover:text-accentRevit transition-colors">pyRevit Revit</a>
+                <a href="mcp.html" class="hover:text-accentMcp transition-colors">MCP Renga</a>
                 <a href="smp.html" class="text-accentRenga transition-colors">SMP Renga</a>
                 <a href="renga.html" class="hover:text-red-500 transition-colors">Scripts for SMP</a>
                 <a href="python.html" class="hover:text-accentPython transition-colors">Python/GO/VBA</a>

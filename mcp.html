@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth scroll-pt-32">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-72WJJFZH5X"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-72WJJFZH5X');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCP Server Renga | RG2BIM</title>
+    <link href="fonts/fonts.css" rel="stylesheet">
+    <script src="libs/tailwindcss.js"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkBg: '#121214',
+                        darkCard: '#1a1a1e',
+                        accentRevit: '#00d2ff',
+                        accentRenga: '#ff6b4a',
+                        accentPython: '#ffd43b',
+                        accentIfc: '#00f5d4',
+                        accentMcp: '#c92f40',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'Inter', 'sans-serif'],
+                        mono: ['Fira Code', 'Courier New', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <script src="libs/lucide.js"></script>
+    <style>
+        body { background-color: #fafafa; color: #18181b; }
+        .dark body { background-color: #121214; color: #e4e4e7; }
+        .neon-glow-mcp { box-shadow: 0 0 30px -5px rgba(201, 47, 64, 0.24); }
+        .tab-active { background-color: #27272a; color: #ffffff; border-color: #3f3f46; }
+        :not(.dark) .tab-active { background-color: #e4e4e7; color: #18181b; border-color: #d4d4d8; }
+    </style>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark')
+        } else {
+            document.documentElement.classList.remove('dark')
+        }
+    </script>
+</head>
+<body class="font-sans antialiased selection:bg-accentMcp/20 selection:text-zinc-900 dark:text-white flex flex-col min-h-screen">
+
+                        <!-- ХЕДЕР -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-zinc-50/80 dark:bg-darkBg/80 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-24 flex items-center justify-between">
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-20 h-20 flex items-center justify-center group-hover:scale-[0.98] transition-transform -ml-2">
+                    <img src="images/logo.png" alt="NR Logo" class="w-full h-full object-contain drop-shadow-md">
+                </div>
+                <div>
+                    <span class="font-bold text-xl tracking-wider text-zinc-900 dark:text-white">RG2BIM</span>
+                    <span class="block text-3xs text-zinc-500 font-mono tracking-widest">// BY @0RinRU</span>
+                </div>
+            </a>
+
+            <!-- Навигационные вкладки -->
+            <nav class="hidden xl:flex space-x-1 bg-zinc-100 dark:bg-zinc-900/60 p-1 rounded-full border border-zinc-200 dark:border-zinc-800/50">
+                <a href="index.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Главная</a>
+                <a href="revit.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">pyRevit Revit</a>
+                <a href="mcp.html" class="px-4 py-2 text-sm font-medium rounded-full tab-active">MCP Renga</a>
+                <a href="smp.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">SMP Renga</a>
+                <a href="renga.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Scripts for SMP</a>
+                <a href="python.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Python/GO/VBA</a>
+                <a href="portal.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Portal RKV</a>
+                <a href="other.html" class="px-4 py-2 text-sm font-medium rounded-full text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">Прочее</a>
+            </nav>
+
+            <div class="hidden xl:flex items-center space-x-4">
+                <button id="theme-toggle" class="p-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors border border-zinc-300 dark:border-zinc-700">
+                    <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+                </button>
+                <a href="mailto:nruslan2@yandex.ru" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors"><i data-lucide="mail" class="w-5 h-5"></i></a>
+            </div>
+
+            <!-- Мобильное Меню Кнопка -->
+            <div class="xl:hidden">
+                <button id="mobile-menu-btn" class="text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white p-2 rounded-lg bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800">
+                    <i data-lucide="menu" id="menu-icon" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Мобильное выпадающее меню -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-zinc-50 dark:bg-darkBg border-b border-zinc-200 dark:border-zinc-800/80 px-4 py-4 space-y-2">
+            <a href="index.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Главная</a>
+            <a href="revit.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">pyRevit Revit</a>
+            <a href="mcp.html" class="block w-full px-4 py-2 rounded-lg text-zinc-900 dark:text-white bg-zinc-200 dark:bg-zinc-800">MCP Renga</a>
+            <a href="smp.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">SMP Renga</a>
+            <a href="renga.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Scripts for SMP</a>
+            <a href="python.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Python/GO/VBA</a>
+            <a href="portal.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Portal RKV</a>
+            <a href="other.html" class="block w-full px-4 py-2 rounded-lg text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-white">Прочее</a>
+        </div>
+    </header>
+
+    <div class="h-20"></div>
+
+    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <!-- Hero Секция -->
+        <section class="mb-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
+                <div class="lg:col-span-7">
+                    <span class="text-xs font-mono tracking-widest text-accentMcp uppercase block mb-3">// MODEL CONTEXT PROTOCOL FOR RENGA® // v3.5</span>
+                    <h1 class="text-4xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white mb-6">
+                        MCP Server for Renga®
+                    </h1>
+                    <p class="text-zinc-600 dark:text-zinc-400 text-lg mb-8 max-w-2xl">
+                        Локальный MCP-сервер для работы ИИ-агента с моделью в Renga® 9.4 и выше (включая 9.5+). Он использует .NET 8, минимальный API SDK 2.51 с прямой совместимостью (<code>RengaCompat</code>) и предоставляет <strong>132 инструмента</strong> с профилями фильтрации под задачу для экономии контекста LLM.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+						<a href="https://github.com/RG2BIM/MCP-Server" target="_blank" class="px-6 py-3 rounded-lg bg-green-500 hover:bg-green-600 text-white font-semibold flex items-center gap-2 transition-all shadow-lg shadow-green-500/20">
+                            <i data-lucide="download" class="w-5 h-5"></i> Скачать
+                        </a>
+                    </div>
+                </div>
+                <div class="lg:col-span-5">
+                    <div class="w-full aspect-[16/9] rounded-xl overflow-hidden bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 relative group neon-glow-mcp">
+                        <img src="images/mcp_banner.png" alt="MCP Server" class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500" />
+                        <div class="absolute bottom-4 left-4 right-4 bg-white dark:bg-zinc-950/80 backdrop-blur-md border border-accentMcp/20 p-3 rounded-lg">
+                            <span class="text-xs font-mono text-accentMcp block">MCP Server for Renga®</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Описание сервера -->
+        <section class="space-y-12">
+            <!-- Что может ИИ-агент -->
+            <div>
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2"><i data-lucide="sparkles" class="w-5 h-5 text-accentMcp"></i> Что может ИИ-агент в Renga®</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Point 1 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="scan-search" class="w-5 h-5"></i> Чтение и поиск модели</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Команды <code>renga_status</code>, <code>project_info</code> и <code>model_find</code> находят элементы по области модели, параметрам и свойствам. Агент получает сведения об объектах, их связях, уровнях и чертежах через <code>object_get</code>, <code>get_object_mesh</code>, <code>levels_list</code> и <code>drawings_list</code>.
+                        </p>
+                    </div>
+                    <!-- Point 2 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="boxes" class="w-5 h-5"></i> Создание и правка геометрии</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Создание стен, перекрытий, крыш, окон, дверей, проёмов, колонн, балок, лестниц, ограждений, пандусов, помещений и фундаментов. Геометрию можно перемещать и поворачивать, задавать базовые линии и параметры, менять марки объектов и применять пакетные команды <code>batch_*</code>.
+                        </p>
+                    </div>
+                    <!-- Point 3 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="tags" class="w-5 h-5"></i> Параметры, свойства и материалы</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Работа с каталогом параметров, регистрация и назначение пользовательских свойств, установка значений напрямую или по выражению. Команды <code>materials_list</code> и <code>assign_material</code> позволяют просматривать материалы и назначать их элементам проекта.
+                        </p>
+                    </div>
+                    <!-- Point 4 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="route" class="w-5 h-5"></i> MEP-инженерия</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Получение списка инженерных систем и портов, чтение параметров трасс, создание узлов и соединений для труб, воздуховодов и электрических сетей. Также доступны арматура, слои объектов и теплоизоляция.
+                        </p>
+                    </div>
+                    <!-- Point 5 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="printer" class="w-5 h-5"></i> Чертежи и экспорт</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Создание листов и размещение видов, таблиц и аннотаций. Проект можно экспортировать в IFC, DWG, DXF, PDF, XPS или CSV, настроить IFC-сопоставления и импортировать IFC-файл.
+                        </p>
+                    </div>
+                    <!-- Point 6 -->
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="eye" class="w-5 h-5"></i> Виды, камера и «глаза» агента</h3>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                            Агент может читать и менять положение камеры, управлять видимостью объектов, выбирать активный уровень и стиль отображения. Команда <code>view_screenshot</code> передаёт снимок 3D-вида в чат в формате PNG.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Как это работает -->
+            <div class="bg-white dark:bg-darkCard p-8 rounded-xl border border-zinc-200 dark:border-zinc-800" id="how">
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2"><i data-lucide="workflow" class="w-5 h-5 text-accentMcp"></i> Как это устроено</h2>
+                <p class="text-zinc-600 dark:text-zinc-400 mb-6">
+                    MCP-сервер работает внутри процесса Renga и обращается к модели через COM API (SDK 2.51). Команды выполняются в UI-потоке Renga и поддерживают штатную отмену:
+                </p>
+                <div class="bg-white dark:bg-zinc-950 p-5 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-xs sm:text-sm text-zinc-700 dark:text-zinc-300 overflow-x-auto">
+                    <pre>Renga.PluginHost (Default ALC)
+  └─ RengaMcp.dll      RengaMcpEntry : Renga.IPlugin
+       └─ ALC "RengaMcpIsolated"  (изолированная загрузка зависимостей)
+            └─ RengaMcp.Core.dll  MCP-сервер v3.5, UI, 132 инструмента (9 групп / ToolProfile)
+                 ├─ Named Pipe \\.\pipe\renga-mcp-&lt;pid&gt;  (по умолчанию, 0 TCP)
+                 ├─ HTTP  127.0.0.1:8765/mcp/  (если httpEnabled / port &gt; 0)
+                 └─ Dispatcher UI STA [1] (SemaphoreSlim + timeout guard)
+                      └─ RengaCompat + Interop.Renga (COM, minApi 2.51 / 9.4+)</pre>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+                    <div>
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Изолированная загрузка и совместимость 9.5+</strong>
+                        Ядро использует собственный <code>AssemblyLoadContext</code> для библиотек из папки <code>RengaMcp</code>, а слой <code>RengaCompat</code> определяет версию Renga и новые COM-интерфейсы в рантайме без пересборки под новый <code>.tlb</code>.
+                    </div>
+                    <div>
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Реестр экземпляров</strong>
+                        Каждое запущенное окно Renga публикует <code>%LOCALAPPDATA%\RengaMcp\instances\&lt;pid&gt;.json</code> (pid, hwnd, pipe/port, открытый проект) — по этому реестру мост находит живые окна и переключается между ними.
+                    </div>
+                    <div>
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Последовательная обработка и профили</strong>
+                        Вызовы проходят через общую очередь на главный UI STA-поток Renga с таймаутом <code>dispatchTimeoutSec</code>, а <code>ToolProfile</code> отсекает лишние инструменты в <code>tools/list</code> и при вызове.
+                    </div>
+                    <div>
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Журналы и состояние</strong>
+                        Журнал сервера находится в <code>%LOCALAPPDATA%\RengaMcp\plugin.log</code>. В окне настроек отображаются адрес подключения, PID, активные сессии и открытый проект.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Установка -->
+            <div class="bg-white dark:bg-darkCard p-8 rounded-xl border border-zinc-200 dark:border-zinc-800" id="install">
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2"><i data-lucide="hard-drive" class="w-5 h-5 text-accentMcp"></i> Установка в Renga</h2>
+                <p class="text-zinc-600 dark:text-zinc-400 mb-6">
+                    Закройте Renga и скопируйте папку <code>RengaMcp</code> в каталог <code>Plugins</code> установленной версии: <code>C:\Program Files\Renga Standard\Plugins\RengaMcp\</code> или <code>C:\Program Files\Renga Professional\Plugins\RengaMcp\</code>. При копировании в <code>Program Files</code> Windows запросит права администратора (если файлы скачаны в архиве из интернета, предварительно снимите блокировку «Разблокировать» в свойствах архива или файлов <code>.dll</code>/<code>.exe</code>).
+                </p>
+                <ul class="space-y-3 font-mono text-sm text-zinc-700 dark:text-zinc-300 mb-6">
+                    <li><span class="text-accentMcp">RengaMcp.dll</span> — входная точка и изолирующий загрузчик;</li>
+                    <li><span class="text-accentMcp">RengaMcp.Core.dll</span> — ядро MCP-сервера, UI и все 132 инструмента;</li>
+                    <li><span class="text-accentMcp">RengaMcp.rndesc</span> — манифест RengaMcp;</li>
+                    <li><span class="text-accentMcp">Interop.Renga.dll</span> + <span class="text-accentMcp">Renga.NET8.PluginUtility.dll</span> + <span class="text-accentMcp">*.deps.json</span> — COM-обёртка API 2.51 и графы зависимостей .NET 8;</li>
+                    <li><span class="text-accentMcp">bridge\</span> — <code>renga-mcp-stdio-bridge.exe</code> для клиентов без HTTP и для переключения окон Renga;</li>
+                    <li><span class="text-accentMcp">skills\</span> — 4 Agent Skills для Codex / Antigravity / Claude Code (скопируйте в каталог скиллов вашего ИИ-клиента).</li>
+                </ul>
+                <p class="text-zinc-600 dark:text-zinc-400 text-sm mb-4 leading-relaxed">
+                    После запуска Renga на верхней панели появляется кнопка <strong>RengaMcp</strong>. Серый индикатор означает, что сервер выключен; зелёный — что доступно чтение и изменение; жёлтый — что включён режим <code>Read-Only</code>. Статус обновляется автоматически.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-6 text-sm text-zinc-600 dark:text-zinc-400">
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Меню кнопки</strong>
+                        «Запустить MCP-сервер» / «Остановить MCP-сервер» для текущего окна Renga и пункт «Настройки и журнал...».
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white block mb-1">Немодальное окно настроек</strong>
+                        Окно показывает адрес подключения, PID, активные сессии и проект. Здесь можно скопировать URL, включить <code>Read-Only</code> или <code>Disable Save</code>, выбрать профиль инструментов (<code>toolProfile</code>), изменить <code>config.json</code> и открыть журнал сервера.
+                    </div>
+                </div>
+                <p class="text-zinc-600 dark:text-zinc-400 text-sm mt-4 leading-relaxed">
+                    После запуска сведения о процессе и режиме доступа записываются в <code>%LOCALAPPDATA%\RengaMcp\plugin.log</code>. Список доступных окон Renga можно получить командой <code>renga-mcp-stdio-bridge.exe --list</code>.
+                </p>
+            </div>
+
+            <!-- Подключение клиентов -->
+            <div class="bg-white dark:bg-darkCard p-8 rounded-xl border border-zinc-200 dark:border-zinc-800" id="clients">
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2"><i data-lucide="plug" class="w-5 h-5 text-accentMcp"></i> Подключение ИИ-клиентов</h2>
+                <p class="text-zinc-600 dark:text-zinc-400 text-sm mb-6 leading-relaxed">
+                    Откройте Renga и запустите сервер через кнопку <strong>RengaMcp</strong>, затем добавьте подключение в MCP-клиент. Примеры конфигурации находятся в <code>client-configs\</code>.
+                </p>
+                
+				<div>
+					<h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="braces" class="w-4 h-4"></i> Ручная настройка Агента</h3>
+					<div class="bg-white dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 overflow-x-auto">
+						<pre>{
+  "mcpServers": {
+    "renga-stdio": {
+      "command": "C:\\Program Files\\Renga Standard\\Plugins\\RengaMcp\\bridge\\renga-mcp-stdio-bridge.exe",
+      "args": []
+    }
+  }
+}</pre>
+					</div>
+				</div>
+				<br>
+				<div>
+					<h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2 text-accentMcp"><i data-lucide="mouse-pointer-click" class="w-4 h-4"></i> Промт для настройки агента</h3>
+					<div class="bg-white dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 overflow-x-auto">
+						<pre>Помоги подключить локальный MCP-сервер RengaMcp к Renga 9.4 на этом компьютере.
+1. Найди папку &lt;RengaDir&gt;\Plugins\RengaMcp\ и файлы RengaMcp.dll, RengaMcp.Core.dll, RengaMcp.rndesc, bridge\ и skills\.
+2. Запусти Renga и включи сервер кнопкой RengaMcp → «Запустить MCP-сервер».
+По умолчанию используется Named Pipe \\.\pipe\renga-mcp-&lt;pid&gt; (0 TCP-портов) и включена защита DisableSave=true (сохранение проекта заблокировано до снятия в настройках).
+3. Настрой MCP-клиент через мост &lt;RengaDir&gt;\Plugins\RengaMcp\bridge\renga-mcp-stdio-bridge.exe.
+Для выбора окна используй renga_bridge_instances и renga_bridge_select.
+4. Скопируй 4 папки скиллов из &lt;RengaDir&gt;\Plugins\RengaMcp\skills\ в каталог скиллов клиента (~/.gemini/config/skills/, ~/.claude/skills/ или .agent/skills/).
+5. Учитывай единицы измерения: длина — мм, площадь — м², объём — м³.
+Перед изменениями используй preview: true; постоянный идентификатор объекта — uniqueIdS.
+Не вызывай OpenViewByEntity для Section/Elevation и не включай forceEnumerationWrite=true у property_update_enum.</pre>
+					</div>
+				</div>
+                	
+            </div>
+			
+            <!-- Профили инструментов -->
+            <div class="bg-white dark:bg-darkCard p-8 rounded-xl border border-zinc-200 dark:border-zinc-800" id="profiles">
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-3 flex items-center gap-2"><i data-lucide="sliders-horizontal" class="w-5 h-5 text-accentMcp"></i> Профили инструментов (экономия контекста LLM)</h2>
+                <p class="text-zinc-600 dark:text-zinc-400 text-sm mb-6 leading-relaxed">
+                    Чтобы не передавать все 132 JSON-схемы в каждый чат, в окне настроек (<code>toolProfile</code> в <code>config.json</code>) или аргументом моста <code>--profile &lt;имя&gt;</code> (и переменной <code>RENGA_MCP_PROFILE</code>) можно включить профильный фильтр. Во всех профилях сохраняются базовые <code>core</code> (16) и инструменты чтения <code>read</code> (13):
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">all (132)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400">Все 9 групп без ограничений — режим по умолчанию.</span>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">audit (41)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400"><code>core</code> + <code>read</code> + <code>views</code>: поиск, проверка коллизий, виды, камера и скриншоты.</span>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">arch (69)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400"><code>core</code> + <code>read</code> + <code>arch</code> + <code>assembly</code>: моделирование АР/КР, крыши, помещения, контуры, сборки.</span>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">mep (57)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400"><code>core</code> + <code>read</code> + <code>mep</code> + <code>views</code>: инженерные сети, порты, трассы, изоляция, категории и виды.</span>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">drawings (45)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400"><code>core</code> + <code>read</code> + <code>drawings</code> + <code>export</code>: листы, виды, таблицы, IFC/DWG/DXF/PDF/XPS и CSV.</span>
+                    </div>
+                    <div class="bg-zinc-50 dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800">
+                        <strong class="text-zinc-900 dark:text-white font-mono block mb-1">props (48)</strong>
+                        <span class="text-zinc-600 dark:text-zinc-400"><code>core</code> + <code>read</code> + <code>props</code>: свойства, выражения, перечисления, материалы и метаданные.</span>
+                    </div>
+                </div>
+                <p class="text-zinc-600 dark:text-zinc-400 text-xs mt-4 font-mono">
+                    custom — произвольная комбинация групп в config.json ("enabledGroups": ["mep", "export"]; группа core добавляется автоматически).
+                </p>
+            </div>
+
+            <!-- Инструменты -->
+            <div>
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-6 flex items-center gap-2 px-8"><i data-lucide="list-checks" class="w-5 h-5 text-accentMcp"></i> 132 инструмента по группам</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Сессия и проект (12)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">renga_status, renga_instances_list, renga_last_error, project_create (+templatePath), project_open, project_save, project_save_as, project_close, project_info, ifc_import, project_undo, project_redo</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Операции и Undo (4)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">operation_begin, operation_apply, operation_rollback, has_active_operation</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Чтение модели (9)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">entity_types_list, model_find (bbox / paramFilter / propFilter), object_get, levels_list, selection_get, selection_set, active_view_get, open_view_by_entity, drawings_list</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Создание и удаление (18)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">create_level, create_wall, create_floor, create_column, create_beam, create_window, create_door, create_stair, create_railing, create_ramp, create_room, create_wall_foundation, create_isolated_foundation, create_object, project_styles_list, delete_object, rename_object, set_parameter</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Пакетные правки и коллизии (3)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">batch_set_parameter, batch_property_set, check_clashes (AABB + triangle-mesh)</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Геометрия (4) и mesh (1)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">move_object, rotate_object, set_baseline (2D и 3D), set_pinned, get_object_mesh</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Свойства (14) и материалы (2)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">property_list / register / assign / assigned_types / set / set_expression / expression_get / rename / enum_get / update_enum / csv_export_flag / reset / unassign / unregister, materials_list, assign_material</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">MEP-системы (12)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">system_categories_list, get_ports, route_info, route_params_get, create_route_point, create_pipe_connection, create_duct_connection, create_electrical_connection, place_route_accessory, object_layers_get, insulation_get, object_insulation_set</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Виды и камера (11)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">view_camera_get / set, view_screenshot (PNG → ImageContent), view_show_hide_objects, view_show_objects, view_visible_objects, view_set_active_level, view_visual_style_get / set, view_set_camera_projection, view_close</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Чертежи и таблицы (10)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">drawing_create, drawing_place_view, drawing_place_table, drawing_get, drawing_object_set_rect, drawing_object_delete, drawing_annotate, schedule_or_table_create, model_text_create, table_read_csv</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Экспорт (8)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">export_ifc, export_ifc_settings (mapping, алиасы, preview), ifc_export_settings_get, export_drawing (dwg/dxf/pdf/xps), export_drawings_pdf, export_drawings_xps, export_csv, grids_with_materials_get</p>
+                    </div>
+                    <div class="bg-white dark:bg-darkCard p-6 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                        <h3 class="text-lg font-bold text-zinc-900 dark:text-white mb-2 text-accentMcp">Сборки, крыши, оси, коллекции и метаданные (24)</h3>
+                        <p class="font-mono text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">assembly_list / create / delete / object_create / object_delete / instance_create, roof_slopes_get / set, axes_list, project_collections_list (66), project_entity_create / delete, project_categories_list, category_import, category_update, project_links_list, project_metadata_get / set, room_region_get, room_marker_set, profile_get, object_contours_get, rebar_styles_list, reinforcement_get</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Особенности -->
+            <div class="bg-white dark:bg-darkCard p-8 rounded-xl border border-zinc-200 dark:border-zinc-800">
+                <h2 class="text-2xl font-bold text-zinc-900 dark:text-white mb-4 flex items-center gap-2"><i data-lucide="shield-alert" class="w-5 h-5 text-accentMcp"></i> Особенности использования MCP Server</h2>
+                <ul class="list-disc pl-5 space-y-2 text-zinc-600 dark:text-zinc-400 text-sm">
+				<li>
+					В связи с ограничениями API Renga® отсутствует возможность:
+					<ul class="list-['—_'] pl-5 mt-2 space-y-1">
+						<li>создавать марки, выноски, размеры, штриховки и 3D-виды разрезов/фасадов;</li>
+						<li>настраивать колонки и фильтры спецификаций, а также заполнять ячейки таблиц и штампов;</li>
+						<li>задать отметку уровня (<code>create_level</code> создаёт уровень на <code>0</code>; этажность задаётся через <code>z</code> / <code>VerticalOffset</code> элементов).</li>
+					</ul>
+				</li>
+                    <li>При длительной высокой нагрузке и ошибке <code>RPC_E_SERVERFAULT</code> перезапустите Renga®.</li>
+                    <li>Использование данного плагина осуществляется на свой страх и риск. Разработчик не несёт никакой ответственности за использование плагина и полученного результата.</li>
+                </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- КОНТАКТЫ -->
+    <section id="contact-section" class="bg-white dark:bg-zinc-950 border-t border-zinc-200 dark:border-zinc-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-8 max-w-4xl mx-auto">
+                <div class="bg-white dark:bg-darkCard px-6 py-4 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center gap-4 w-full md:w-auto">
+                    <span class="p-2.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-accentIfc"><i data-lucide="mail" class="w-5 h-5"></i></span>
+                    <div>
+                        <div class="text-zinc-500 text-xs font-mono uppercase">// EMAIL</div>
+                        <a href="mailto:nruslan2@yandex.ru" class="text-zinc-900 dark:text-white hover:text-accentIfc font-semibold transition-colors">nruslan2@yandex.ru</a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-darkCard px-6 py-4 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center gap-4 w-full md:w-auto">
+                    <span class="p-2.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-accentRevit"><i data-lucide="send" class="w-5 h-5"></i></span>
+                    <div>
+                        <div class="text-zinc-500 text-xs font-mono uppercase">// TELEGRAM</div>
+                        <a href="https://t.me/0RinRU" target="_blank" class="text-zinc-900 dark:text-white hover:text-accentRevit font-semibold transition-colors">@0RinRU</a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-darkCard px-6 py-4 rounded-xl border border-zinc-200 dark:border-zinc-800 flex items-center gap-4 w-full md:w-auto">
+                    <span class="p-2.5 bg-zinc-100 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-lg text-zinc-900 dark:text-white"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></span>
+                    <div>
+                        <div class="text-zinc-500 text-xs font-mono uppercase">// GITHUB</div>
+                        <a href="https://github.com/RG2BIM" target="_blank" class="text-zinc-900 dark:text-white hover:text-zinc-500 font-semibold transition-colors">RG2BIM</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+        <footer class="bg-zinc-50 dark:bg-darkBg border-t border-zinc-200 dark:border-zinc-900 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <span class="text-zinc-500 text-xs font-mono">// &copy; 2026 RG2BIM. @0RinRU</span>
+            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-zinc-500 dark:text-zinc-400 text-xs font-mono">
+                <a href="index.html" class="hover:text-zinc-900 dark:hover:text-white transition-colors">Главная</a>
+                <a href="revit.html" class="hover:text-accentRevit transition-colors">pyRevit Revit</a>
+                <a href="mcp.html" class="text-accentMcp transition-colors">MCP Renga</a>
+                <a href="smp.html" class="hover:text-accentRenga transition-colors">SMP Renga</a>
+                <a href="renga.html" class="hover:text-red-500 transition-colors">Scripts for SMP</a>
+                <a href="python.html" class="hover:text-accentPython transition-colors">Python/GO/VBA</a>
+                <a href="portal.html" class="hover:text-zinc-800 dark:hover:text-zinc-500 transition-colors">Portal RKV</a>
+                <a href="other.html" class="hover:text-accentIfc transition-colors">Прочее</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.contains('hidden');
+            if (isHidden) {
+                mobileMenu.classList.remove('hidden');
+                document.getElementById('menu-icon').setAttribute('data-lucide', 'x');
+            } else {
+                mobileMenu.classList.add('hidden');
+                document.getElementById('menu-icon').setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+    </script>
+    <script>
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        
+        function updateThemeIcon() {
+            if (document.documentElement.classList.contains('dark')) {
+                themeIcon.setAttribute('data-lucide', 'sun');
+            } else {
+                themeIcon.setAttribute('data-lucide', 'moon');
+            }
+            if(window.lucide) { lucide.createIcons(); }
+        }
+        
+        if (themeToggleBtn) {
+            themeToggleBtn.addEventListener('click', () => {
+                document.documentElement.classList.toggle('dark');
+                if (document.documentElement.classList.contains('dark')) {
+                    localStorage.theme = 'dark';
+                } else {
+                    localStorage.theme = 'light';
+                }
+                updateThemeIcon();
+            });
+            updateThemeIcon();
+        }
+    </script>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-[100] bg-zinc-900/90 dark:bg-black/90 hidden flex items-center justify-center p-4 cursor-pointer backdrop-blur-sm transition-opacity" onclick="closeLightbox()">
+        <img id="lightbox-img" src="" class="max-w-full max-h-[90vh] rounded-xl shadow-2xl border border-zinc-700">
+    </div>
+    <script>
+        function openLightbox(src) {
+            document.getElementById('lightbox-img').src = src;
+            document.getElementById('lightbox').classList.remove('hidden');
+        }
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+        }
+    </script>
+
+</body>
+</html>
