@@ -110,13 +110,13 @@
 
     <div class="h-20"></div>
 
-    <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <!-- Hero Секция -->
         <section class="mb-16">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start mb-10">
                 <div class="lg:col-span-7">
                     <span class="text-xs font-mono tracking-widest text-accentRenga uppercase block mb-3">// SCRIPT MANAGER PLUGIN FOR RENGA®</span>
-                    <h1 class="text-4xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white mb-6">
+                    <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-900 dark:text-white mb-6">
                         ScriptManagerPlugin<br>(SMP for Renga®)
                     </h1>
                     <p class="text-zinc-600 dark:text-zinc-400 text-lg mb-8 max-w-2xl">
@@ -213,7 +213,7 @@
                 <p class="text-zinc-600 dark:text-zinc-400 mb-6">
                     В каждой папке вы можете создать файл конфигурации в формате UTF-8 для управления отображением кнопок, подсказок и областей видимости.
                 </p>
-                <div class="bg-white dark:bg-zinc-950 p-5 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-sm text-zinc-700 dark:text-zinc-300">
+                <div class="bg-white dark:bg-zinc-950 p-5 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-sm text-zinc-700 dark:text-zinc-300 overflow-x-auto">
                     <pre>{
   "Title": "Моя Кнопка",
   "ToolTip": "Развернутое описание того, что делает эта кнопка",
@@ -310,7 +310,7 @@ namespace MyScripts {
                     SMP предоставляет встроенный метод <code>Print(string message)</code>, который перенаправляет ваш текст напрямую в <strong>Окно сообщений Renga</strong>. 
                     Это позволяет отлаживать скрипты и информировать пользователя о статусе расчетов без зависаний интерфейса и модальных окон <code>MessageBox</code>.
                 </p>
-                <div class="bg-white dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300">
+                <div class="bg-white dark:bg-zinc-950 p-4 rounded-lg border border-zinc-200 dark:border-zinc-800 font-mono text-xs text-zinc-700 dark:text-zinc-300 overflow-x-auto">
                     <pre>public void Execute(IApplication RengaApp, Action&lt;string&gt; Print) {
     Print("Начинаем расчет...");
     // ... ваш код ...
@@ -344,7 +344,7 @@ namespace MyScripts {
 
                     <div>
                         <h4 class="font-bold text-zinc-800 dark:text-zinc-200">3. Файлы-скрипты на сервере.</h4>
-                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">На веб-сервере создается папка <code>SMPRenga</code>, в которой воспроизводится структура папок скриптов с самими скриптами.</p></p>
+                        <p class="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">На веб-сервере создается папка <code>SMPRenga</code>, в которой воспроизводится структура папок скриптов с самими скриптами.</p>
                     </div>
                 </div>
 
